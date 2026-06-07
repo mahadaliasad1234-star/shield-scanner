@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+    }
+
+    body {
+      width: 280px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding: 16px;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 10px;
+    }
+
+    .header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .status-card {
+      background-color: var(--bg-card);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #334155;
+      transition: all 0.3s ease;
+    }
+
+    .status-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .report-link-container {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .view-report-btn {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .view-report-btn:hover {
+      text-decoration: underline;
+      color: #7dd3fc;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      background-color: var(--primary);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      background-color: #334155;
+      color: #64748b;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Dynamic CSS UI States */
+    .status-card.safe {
+      background-color: #064e3b;
+      border-color: #10b981;
+    }
+    .status-card.safe .status-text {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .status-card.danger {
+      background-color: #7f1d1d;
+      border-color: #ef4444;
+      animation: pulse 1.5s infinite;
+    }
+    .status-card.danger .status-text {
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    .status-card.loading {
+      background-color: #1e293b;
+      border-color: #eab308;
+    }
+    .status-card.loading .status-text {
+      color: #fde047;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span>🛡️</span>
+      <h3>SHIELD SCANNER</h3>
+    </div>
+    
+    <div id="statusCard" class="status-card">
+      <div id="statusIcon" class="status-icon">🤖</div>
+      <p id="statusText" class="status-text">System is active. Ready to scan current page.</p>
+      
+      <div id="reportLinkContainer" class="report-link-container">
+        <a id="reportUrl" class="view-report-btn" href="#" target="_blank">📊 View Full Report on VirusTotal</a>
+      </div>
+    </div>
+
+    <button id="scanPageBtn">Scan Current Page</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
